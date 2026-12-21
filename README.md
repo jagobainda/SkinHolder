@@ -1,31 +1,61 @@
+<div align="center">
+
 # SkinHolder
 
-> A comprehensive platform designed to help Counter-Strike players track and manage their skin investments.
+**Track and manage your Counter-Strike skin investments across every platform.**
 
-🌐 For more info visit: [jagoba.dev/projects/skinholder](https://jagoba.dev/projects/skinholder)
+Prices from Steam, CSFloat and Buff, recorded over time and available on desktop, mobile, web and the terminal.
+
+</div>
 
 ---
 
+## Overview
+
+SkinHolder is made up of independent clients that share a single backend. Each repository below is developed and released on its own.
+
+| Project | Platform | Description |
+| :--- | :--- | :--- |
+| [SkinHolderDesktop](https://github.com/jagobainda/SkinHolderDesktop) | Windows | Desktop client |
+| [SkinHolderApp](https://github.com/jagobainda/SkinHolderApp) | Android | Mobile client |
+| [SkinHolderWeb](https://github.com/jagobainda/SkinHolderWeb) | Browser | Web client |
+| [SkinHolderCLI](https://github.com/jagobainda/SkinHolderCLI) | Linux, Windows | Terminal interface and background recording service |
+| [SkinHolderAPI](https://github.com/jagobainda/SkinHolderAPI) | Server | Backend API shared by all clients |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Desktop[SkinHolderDesktop] --> API[SkinHolderAPI]
+    App[SkinHolderApp] --> API
+    Web[SkinHolderWeb] --> API
+    CLI[SkinHolderCLI] --> API
+    API --> DB[(PostgreSQL)]
+```
+
 ## Projects
 
-### 🖥️ [SkinHolderDesktop](https://github.com/jagobainda/SkinHolderDesktop)
+### SkinHolderDesktop
+
 Windows version of SkinHolder.
 
 ![C#](https://img.shields.io/badge/C%23-239120?style=flat&logo=csharp&logoColor=white)
 ![WPF](https://img.shields.io/badge/WPF-512BD4?style=flat&logo=dotnet&logoColor=white)
 ![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat&logo=dotnet&logoColor=white)
 
----
+[Repository](https://github.com/jagobainda/SkinHolderDesktop)
 
-### 📱 [SkinHolderApp](https://github.com/jagobainda/SkinHolderApp)
+### SkinHolderApp
+
 Android version of SkinHolder.
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat&logo=kotlin&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=white)
 
----
+[Repository](https://github.com/jagobainda/SkinHolderApp)
 
-### 🌍 [SkinHolderWeb](https://github.com/jagobainda/SkinHolderWeb)
+### SkinHolderWeb
+
 Web version of SkinHolder.
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
@@ -33,11 +63,25 @@ Web version of SkinHolder.
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
 
----
+[Repository](https://github.com/jagobainda/SkinHolderWeb)
 
-### ⚙️ [SkinHolderAPI](https://github.com/jagobainda/SkinHolderAPI)
-Backend API for the different versions of SkinHolder, using a MySQL database.
+### SkinHolderCLI
+
+Terminal version of SkinHolder. Creates the same price records as the desktop client, either from an interactive terminal interface or as a background service (systemd on Linux, Windows Service on Windows) that records at scheduled hours. Ships as a single binary per platform.
+
+![Rust](https://img.shields.io/badge/Rust-000000?style=flat&logo=rust&logoColor=white)
+![Ratatui](https://img.shields.io/badge/Ratatui-000000?style=flat&logo=ratatui&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
+![Windows](https://img.shields.io/badge/Windows-0078D4?style=flat&logo=windows&logoColor=white)
+
+[Repository](https://github.com/jagobainda/SkinHolderCLI)
+
+### SkinHolderAPI
+
+Backend API for the different versions of SkinHolder, backed by a PostgreSQL database.
 
 ![C#](https://img.shields.io/badge/C%23-239120?style=flat&logo=csharp&logoColor=white)
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-512BD4?style=flat&logo=dotnet&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+
+[Repository](https://github.com/jagobainda/SkinHolderAPI)
