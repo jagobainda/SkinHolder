@@ -12,7 +12,7 @@ Prices from Steam, CSFloat and Buff, recorded over time and available on desktop
 
 ## Overview
 
-SkinHolder is made up of independent clients that share a single backend. Each repository below is developed and released on its own.
+SkinHolder is made up of independent clients that share a single backend, plus a landing page that presents them. Each repository below is developed and released on its own.
 
 | Project | Platform | Description |
 | :--- | :--- | :--- |
@@ -21,6 +21,7 @@ SkinHolder is made up of independent clients that share a single backend. Each r
 | [SkinHolderWeb](https://github.com/jagobainda/SkinHolderWeb) | Browser | Web client |
 | [SkinHolderCLI](https://github.com/jagobainda/SkinHolderCLI) | Linux, Windows | Terminal interface and background recording service |
 | [SkinHolderAPI](https://github.com/jagobainda/SkinHolderAPI) | Server | Backend API shared by all clients |
+| [SkinHolderLanding](https://github.com/jagobainda/SkinHolderLanding) | Browser | Landing page for the four clients |
 
 ## Architecture
 
@@ -85,3 +86,13 @@ Backend API for the different versions of SkinHolder, backed by a PostgreSQL dat
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
 
 [Repository](https://github.com/jagobainda/SkinHolderAPI)
+
+### SkinHolderLanding
+
+Single-screen landing page that presents the web, Windows, Android and terminal versions of SkinHolder.
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat&logo=astro&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+
+[Website](https://sh.jagoba.dev) · [Repository](https://github.com/jagobainda/SkinHolderLanding)
